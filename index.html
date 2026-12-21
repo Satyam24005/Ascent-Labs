@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Satyam Mishra's Ascent Labs internship portfolio — data analysis and machine learning projects.">
+<title>Ascent Labs | Internship Portfolio — Satyam Mishra</title>
+<style>
+:root{
+ --bg:#fdf7f8;--surface:#fff;--surface-alt:#fbeef1;--ink:#3a242b;--muted:#72565e;
+ --line:#f1d9df;--navy:#54333d;--blue:#845763;--blue2:#e491a6;--accent:#d9f6e7;
+ --shadow:0 12px 35px rgba(132,87,99,.08);--radius:17px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:min(1160px,91%);margin:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.5px;color:var(--navy)}
+.brand-mark{height:39px;width:39px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:1rem}
+.brand small{display:block;color:var(--muted);font-size:.65rem;letter-spacing:1.5px;font-weight:700}
+.nav-links{display:flex;align-items:center;gap:27px;color:#72565e;font-size:.91rem;font-weight:600}
+.nav-links a{transition:.2s}.nav-links a:hover,.nav-links a.active{color:var(--blue)}
+.nav-cta{background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px}
+.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px;color:var(--navy)}
+.hero{padding:88px 0 72px;background:linear-gradient(120deg,#fdf3f5 0%,#e9f9f1 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:60px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #cfe4c8;background:#fff;color:#845763;border-radius:30px;padding:7px 13px;font-size:.78rem;font-weight:700;letter-spacing:.3px}
+.eyebrow:before{content:"";height:7px;width:7px;border-radius:50%;background:#90c67f}
+h1{font-size:clamp(2.65rem,5vw,4.45rem);line-height:1.09;letter-spacing:-2.1px;color:var(--navy);margin:22px 0 18px}
+h1 span{color:var(--blue)}
+.hero-copy{max-width:660px;color:#72565e;font-size:1.05rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{border:1px solid transparent;border-radius:9px;padding:12px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:.9rem;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--blue);color:white;box-shadow:0 6px 16px rgba(132,87,99,.18)}
+.btn-primary:hover{background:#6b4450;transform:translateY(-2px)}
+.btn-outline{background:#fff;border-color:#e8c3cd;color:var(--navy)}
+.btn-outline:hover{border-color:var(--blue);color:var(--blue)}
+.hero-panel{background:var(--navy);color:#fff;padding:29px;border-radius:20px;box-shadow:0 22px 45px rgba(132,87,99,.17);position:relative;overflow:hidden}
+.hero-panel:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-75px;top:-75px;box-shadow:0 0 0 25px rgba(255,255,255,.025),0 0 0 50px rgba(255,255,255,.02)}
+.panel-label{font-size:.72rem;color:#92e4ba;letter-spacing:1.8px;font-weight:800;text-transform:uppercase}
+.panel-title{font-size:1.45rem;line-height:1.3;margin:12px 0 20px;max-width:260px}
+.panel-rule{height:1px;background:rgba(255,255,255,.16);margin:19px 0}
+.panel-row{display:flex;justify-content:space-between;gap:12px;color:#f6dde3;font-size:.86rem}
+.panel-row strong{color:white}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;max-width:700px}
+.metric{border:1px solid #f1d9df;background:rgba(255,255,255,.75);padding:15px 17px;border-radius:12px}
+.metric strong{display:block;color:var(--navy);font-size:1.35rem}
+.metric span{font-size:.77rem;color:var(--muted)}
+section{padding:76px 0}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:29px}
+.overline{font-size:.72rem;text-transform:uppercase;letter-spacing:2px;color:var(--blue);font-weight:800}
+h2{font-size:clamp(1.8rem,3.5vw,2.45rem);line-height:1.2;color:var(--navy);margin-top:5px;letter-spacing:-.7px}
+.section-desc{color:var(--muted);max-width:600px;margin-top:8px;font-size:.95rem}
+.about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}
+.about-card,.info-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:27px;box-shadow:var(--shadow)}
+.about-card p{color:var(--muted)}
+.info-card{background:var(--navy);color:white}
+.info-card h3{font-size:1.05rem;margin-bottom:14px}
+.info-list{list-style:none;display:grid;gap:12px;color:#f6dde3;font-size:.88rem}
+.info-list li:before{content:"✓";color:#92e4ba;font-weight:800;margin-right:10px}
+.project-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{padding:8px 13px;border:1px solid var(--line);border-radius:30px;background:#fff;color:#72565e;font-size:.8rem;font-weight:700;cursor:pointer}
+.filter.active,.filter:hover{background:var(--navy);border-color:var(--navy);color:white}
+.search{position:relative}
+.search input{width:235px;max-width:70vw;padding:10px 13px 10px 36px;border:1px solid var(--line);border-radius:9px;background:white;outline:none;color:var(--ink)}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(132,87,99,.1)}
+.search:before{content:"⌕";position:absolute;left:13px;top:3px;color:#a47b86;font-size:1.4rem}
+.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.project-card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:22px;display:flex;flex-direction:column;min-height:310px;box-shadow:0 5px 18px rgba(132,87,99,.035);transition:transform .23s,border-color .23s,box-shadow .23s}
+.project-card:hover{transform:translateY(-5px);border-color:#e491a6;box-shadow:var(--shadow)}
+.card-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.task-no{font-size:.72rem;letter-spacing:1.3px;font-weight:800;color:var(--blue)}
+.card-icon{width:42px;height:42px;display:grid;place-items:center;background:#e6f8ee;border-radius:11px;font-size:1.2rem}
+.project-card h3{font-size:1.12rem;color:var(--navy);margin-bottom:9px}
+.project-card p{font-size:.88rem;color:var(--muted);flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:17px 0}
+.tag{font-size:.68rem;font-weight:700;color:#4d6b43;background:#eef7ea;padding:5px 8px;border-radius:5px}
+.card-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #f6e4e8;padding-top:14px}
+.details-btn{border:0;background:none;color:var(--blue);font-size:.82rem;font-weight:800;cursor:pointer;padding:4px 0}
+.repo-link{font-size:.78rem;color:#72565e;font-weight:700}
+.repo-link:hover{color:var(--blue)}
+.no-results{display:none;padding:28px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:12px}
+.skills-area{background:#f1f9ee;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.skill{background:#fff;border:1px solid #dcebd6;padding:15px;border-radius:11px;display:flex;align-items:center;gap:10px;color:#5c3f48;font-size:.87rem;font-weight:650}
+.skill-mark{height:8px;width:8px;background:var(--blue2);border-radius:50%;flex-shrink:0}
+.contact-box{background:var(--navy);border-radius:18px;padding:34px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.contact-box h2{color:#fff}.contact-box p{color:#f6dde3;margin-top:8px}
+.contact-box .btn{background:#fff;color:var(--navy);white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:24px 0;background:#fff;color:#72565e;font-size:.82rem}
+.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(58,36,43,.62);z-index:100;padding:20px;align-items:center;justify-content:center}
+.modal-backdrop.show{display:flex}
+.modal{width:min(520px,100%);background:#fff;border-radius:16px;padding:27px;box-shadow:0 25px 80px rgba(0,0,0,.25);position:relative;animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;right:17px;top:14px;border:0;background:#fbeef1;border-radius:7px;padding:5px 10px;cursor:pointer;font-size:1rem}
+.modal .task-no{display:block;margin-bottom:10px}.modal h3{font-size:1.45rem;color:var(--navy);margin-bottom:12px}.modal p{color:var(--muted);font-size:.94rem}.modal h4{margin:19px 0 8px;color:var(--navy);font-size:.9rem}
+.modal .tags{margin-bottom:0}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:9px;box-shadow:var(--shadow);font-size:.85rem;display:none;z-index:120}
+.reveal{opacity:0;transform:translateY(15px);transition:opacity .55s ease,transform .55s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr  .75fr;gap:28px}.project-grid{grid-template-columns:repeat(2,1fr)}.skill-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){
+ .nav{height:68px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:17px 5%;flex-direction:column;align-items:stretch;gap:15px}.nav-links.open{display:flex}.nav-cta{display:inline-block;text-align:center}
+ .hero{padding:65px 0 52px}.hero-grid{grid-template-columns:1fr}.hero-panel{max-width:450px}.metrics{grid-template-columns:repeat(3,1fr);gap:8px}.metric{padding:11px}.metric strong{font-size:1.05rem}.metric span{font-size:.68rem}
+ section{padding:57px 0}.section-top{display:block}.about-grid{grid-template-columns:1fr}.project-grid{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(2,1fr)}.contact-box{align-items:flex-start;flex-direction:column;padding:26px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Soft interactive ambient background */
+body{position:relative;isolation:isolate;background:radial-gradient(850px circle at var(--pointer-x,50%) var(--pointer-y,18%),rgba(228,145,166,.16),transparent 48%),linear-gradient(145deg,#fff8f9 0%,#f4fbf6 48%,#fdf4f6 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.42;background:radial-gradient(circle at 12% 28%,rgba(146,228,186,.22),transparent 28%),radial-gradient(circle at 88% 72%,rgba(144,198,127,.18),transparent 30%);animation:ambientDrift 16s ease-in-out infinite alternate}
+@keyframes ambientDrift{from{transform:translate3d(-1%,0,0) scale(1)}to{transform:translate3d(1%,1%,0) scale(1.035)}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}.reveal{transition:none}}
+
+/* Wildflowers interactions */
+.hero{background:linear-gradient(120deg,rgba(228,145,166,.22),rgba(146,228,186,.24));position:relative;overflow:hidden;cursor:crosshair}
+h1 span{color:#845763;background:linear-gradient(transparent 68%,#92e4ba 68%)}
+.btn-primary,.filter.active,.nav-cta{background:#845763;border-color:#845763;color:#fff}
+.btn-primary:hover,.nav-cta:hover{background:#e491a6;color:#3a242b}
+.nav-links a.nav-cta,.nav-links a.nav-cta:hover{color:#fff}.nav-links a.nav-cta:hover{color:#3a242b}
+.filter:hover:not(.active){background:#92e4ba;border-color:#92e4ba;color:#3a242b}
+.project-card{--c:#e491a6;position:relative;background:radial-gradient(240px circle at var(--x,50%) var(--y,-60%),color-mix(in srgb,var(--c) 32%,transparent),transparent 70%),#fff;border-top:5px solid var(--c)}
+.project-card:nth-child(even){--c:#92e4ba}.project-card:nth-child(3n){--c:#90c67f}
+.project-card:hover{border-color:var(--c)}
+.skill{transition:.25s}.skill:hover{background:#92e4ba;transform:translateY(-3px) rotate(-1deg)}
+.skill:nth-child(even):hover{background:#f3c3cf}
+.skill-mark{background:#e491a6}
+.progress{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#e491a6,#845763,#92e4ba,#90c67f);z-index:200}
+.bloom{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:#845763;pointer-events:none;box-shadow:0 -13px 0 2px var(--p),12px -4px 0 2px var(--p),8px 11px 0 2px var(--p),-8px 11px 0 2px var(--p),-12px -4px 0 2px var(--p);animation:bloom 1.6s ease-out forwards}
+@keyframes bloom{0%{transform:scale(0)}40%{transform:scale(1.15) rotate(40deg);opacity:1}100%{transform:scale(1) rotate(70deg);opacity:0}}
+</style>
+</head>
+<body>
+<header>
+ <nav class="nav container">
+  <a class="brand" href="#home"><span class="brand-mark">AL</span><span>ASCENT LABS<small>INTERNSHIP PORTFOLIO</small></span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <div class="nav-links" id="navLinks">
+   <a href="#home">Home</a><a href="#about">Overview</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a class="nav-cta" href="https://github.com/Satyam24005" target="_blank" rel="noopener">GitHub Profile ↗</a>
+  </div>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-grid">
+   <div>
+    <div class="eyebrow">Internship work · Project showcase</div>
+    <h1>Turning ideas into <span>practical solutions.</span></h1>
+    <p class="hero-copy">A curated showcase of my Ascent Labs internship projects, highlighting hands-on experience in Python, data analysis and machine learning.</p>
+    <div class="actions"><a class="btn btn-primary" href="#projects">Explore projects <span>↘</span></a><a class="btn btn-outline" href="https://github.com/Satyam24005" target="_blank" rel="noopener">View GitHub ↗</a></div>
+   </div>
+   <aside class="hero-panel">
+    <div class="panel-label">Internship portfolio</div>
+    <div class="panel-title">A record of learning, experimentation and development.</div>
+    <div class="panel-rule"></div>
+    <div class="panel-row"><span>Portfolio owner</span><strong>Satyam Mishra</strong></div>
+    <div class="panel-row"><span>Organisation</span><strong>Ascent Labs</strong></div>
+    <div class="panel-row"><span>Project collection</span><strong>5 tasks</strong></div>
+   </aside>
+  </div>
+  <div class="metrics">
+   <div class="metric"><strong>05</strong><span>Internship tasks</span></div>
+   <div class="metric"><strong>Python</strong><span>Primary language</span></div>
+   <div class="metric"><strong>AI & Data</strong><span>Focus areas</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container">
+  <div class="section-top"><div><div class="overline">Portfolio overview</div><h2>About the internship</h2><p class="section-desc">Applying classroom concepts to practical, project-based learning.</p></div></div>
+  <div class="about-grid reveal">
+   <div class="about-card"><p>During my internship at Ascent Labs, I worked on a range of tasks involving data exploration, visualization and predictive modelling. The projects helped me strengthen my Python programming skills, work with datasets, understand machine learning workflows and communicate findings through structured solutions. This portfolio brings the work together so each project can be explored from one place.</p></div>
+   <div class="info-card"><h3>What this portfolio covers</h3><ul class="info-list"><li>Exploratory data analysis</li><li>Data cleaning and visualization</li><li>Machine learning classification</li><li>Predictive modelling</li><li>Python project development</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="projects">
+ <div class="container">
+  <div class="section-top"><div><div class="overline">Project collection</div><h2>Internship projects</h2><p class="section-desc">Explore all five internship tasks. Use the filters or search to find a project quickly.</p></div></div>
+  <div class="project-toolbar">
+   <div class="filters" role="group" aria-label="Filter projects">
+    <button class="filter active" data-filter="all">All projects</button>
+    <button class="filter" data-filter="analysis">Data analysis</button>
+    <button class="filter" data-filter="ml">Machine learning</button>
+   </div>
+   <label class="search"><input id="projectSearch" type="search" placeholder="Search projects..." aria-label="Search projects"></label>
+  </div>
+  <div class="project-grid" id="projectGrid">
+   <article class="project-card reveal" data-category="analysis" data-search="ipl stats explorer cricket data analysis pandas visualization">
+    <div class="card-meta"><span class="task-no">TASK 01</span><span class="card-icon">🏏</span></div><h3>IPL Stats Explorer</h3>
+    <p>Explores IPL match and delivery data to identify team performance, season trends, venue insights and player statistics through analysis and visualizations.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div>
+    <div class="card-actions"><button class="details-btn" data-task="1">Project details ↗</button><a class="repo-link" href="https://github.com/Satyam24005" target="_blank" rel="noopener">GitHub ↗</a></div>
+   </article>
+   <article class="project-card reveal" data-category="ml" data-search="flower species classifier iris classification machine learning">
+    <div class="card-meta"><span class="task-no">TASK 02</span><span class="card-icon">🌸</span></div><h3>Flower Species Classifier</h3>
+    <p>Uses flower measurements from the Iris dataset to build a classification model that predicts the species of a flower.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Classification</span></div>
+    <div class="card-actions"><button class="details-btn" data-task="2">Project details ↗</button><a class="repo-link" href="https://github.com/Satyam24005" target="_blank" rel="noopener">GitHub ↗</a></div>
+   </article>
+   <article class="project-card reveal" data-category="ml" data-search="car price prediction used cars regression">
+    <div class="card-meta"><span class="task-no">TASK 03</span><span class="card-icon">🚗</span></div><h3>Car Price Prediction</h3>
+    <p>Analyses used-car attributes such as model year, kilometres driven, fuel type and present price to estimate selling price.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Regression</span></div>
+    <div class="card-actions"><button class="details-btn" data-task="3">Project details ↗</button><a class="repo-link" href="https://github.com/Satyam24005" target="_blank" rel="noopener">GitHub ↗</a></div>
+   </article>
+   <article class="project-card reveal" data-category="ml" data-search="scam message predictor text classification nlp suspicious message">
+    <div class="card-meta"><span class="task-no">TASK 04</span><span class="card-icon">🛡️</span></div><h3>Scam Message Predictor</h3>
+    <p>A text-classification project designed to identify potentially scam or suspicious messages using natural language processing and machine learning techniques.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Machine Learning</span></div>
+    <div class="card-actions"><button class="details-btn" data-task="4">Project details ↗</button><a class="repo-link" href="https://github.com/Satyam24005/Ascentlabs-Task4-Spam-Message-Detector" target="_blank" rel="noopener">GitHub ↗</a></div>
+   </article>
+   <article class="project-card reveal" data-category="ml" data-search="placement predictor student placement prediction employability">
+    <div class="card-meta"><span class="task-no">TASK 05</span><span class="card-icon">🎓</span></div><h3>Placement Predictor</h3>
+    <p>A predictive modelling project that explores student-related features to estimate placement outcomes and examine factors associated with employability.</p>
+    <div class="tags"><span class="tag">Python</span><span class="tag">Data Analysis</span><span class="tag">Prediction</span></div>
+    <div class="card-actions"><button class="details-btn" data-task="5">Project details ↗</button><a class="repo-link" href="https://github.com/Satyam24005/Ascentlabs-Task5-Placement-Predictor" target="_blank" rel="noopener">GitHub ↗</a></div>
+   </article>
+  </div>
+  <div class="no-results" id="noResults">No projects match your search. Try another keyword or filter.</div>
+ </div>
+</section>
+
+<section class="skills-area" id="skills">
+ <div class="container">
+  <div class="section-top"><div><div class="overline">Technical toolkit</div><h2>Technologies & skills</h2><p class="section-desc">Tools and concepts represented across the project work.</p></div></div>
+  <div class="skill-grid reveal">
+   <div class="skill"><i class="skill-mark"></i>Python</div><div class="skill"><i class="skill-mark"></i>Pandas</div><div class="skill"><i class="skill-mark"></i>NumPy</div><div class="skill"><i class="skill-mark"></i>Matplotlib</div>
+   <div class="skill"><i class="skill-mark"></i>Seaborn</div><div class="skill"><i class="skill-mark"></i>Scikit-learn</div><div class="skill"><i class="skill-mark"></i>Data cleaning</div><div class="skill"><i class="skill-mark"></i>Exploratory analysis</div>
+   <div class="skill"><i class="skill-mark"></i>Data visualization</div><div class="skill"><i class="skill-mark"></i>Machine learning</div><div class="skill"><i class="skill-mark"></i>Classification</div><div class="skill"><i class="skill-mark"></i>Regression</div>
+   <div class="skill"><i class="skill-mark"></i>Natural language processing</div><div class="skill"><i class="skill-mark"></i>Git & GitHub</div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="contact-box reveal"><div><div class="overline" style="color:#8fcaf0">Connect</div><h2>Explore the work further.</h2><p>Visit my GitHub profile to explore code, repositories and future projects.</p></div><a class="btn" href="https://github.com/Satyam24005" target="_blank" rel="noopener">Visit GitHub profile ↗</a></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="container footer-inner"><span>© <span id="year"></span> Satyam Mishra · Ascent Labs Internship Portfolio</span><span>Designed for learning, progress and professional growth.</span></div></footer>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal"><button class="modal-close" id="modalClose" aria-label="Close details">✕</button><span class="task-no" id="modalTask"></span><h3 id="modalTitle"></h3><p id="modalDescription"></p><h4>Technologies / focus areas</h4><div class="tags" id="modalTags"></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+
+// Let the soft background glow follow the pointer on larger screens.
+if (window.matchMedia("(pointer:fine)").matches) {
+ document.addEventListener("pointermove", event => {
+  document.body.style.setProperty("--pointer-x", event.clientX + "px");
+  document.body.style.setProperty("--pointer-y", event.clientY + "px");
+ }, {passive:true});
+}
+
+const projectInfo={
+ 1:{title:"IPL Stats Explorer",description:"An exploratory data analysis project using IPL datasets to study match results, team and player performance, season patterns and venue-related trends. Visual summaries help communicate observations from the data.",tags:["Python","Pandas","Matplotlib","Seaborn","Exploratory data analysis"]},
+ 2:{title:"Flower Species Classifier",description:"A supervised learning project using flower measurements from the Iris dataset. The workflow focuses on preparing the dataset, training a classification model and evaluating its ability to distinguish flower species.",tags:["Python","Iris dataset","Scikit-learn","Classification"]},
+ 3:{title:"Car Price Prediction",description:"A regression-focused project that uses vehicle information such as year, present price, kilometres driven, fuel type, seller type and transmission to estimate a used car's selling price.",tags:["Python","Pandas","Regression","Feature analysis"]},
+ 4:{title:"Scam Message Predictor",description:"A text classification project intended to distinguish potentially scam messages from legitimate messages. It introduces text preparation and machine learning concepts for analysing message content.",tags:["Python","Text processing","NLP","Classification"]},
+ 5:{title:"Placement Predictor",description:"A predictive modelling project that explores student-related data to estimate placement outcomes. It demonstrates how data preparation and machine learning can be applied to an employability-related problem.",tags:["Python","Data preparation","Machine learning","Prediction"]}
+};
+const backdrop=document.getElementById("modalBackdrop");
+function openDetails(task){
+ const item=projectInfo[task]; if(!item)return;
+ document.getElementById("modalTask").textContent="TASK 0"+task;
+ document.getElementById("modalTitle").textContent=item.title;
+ document.getElementById("modalDescription").textContent=item.description;
+ document.getElementById("modalTags").innerHTML=item.tags.map(t=>`<span class="tag">${t}</span>`).join("");
+ backdrop.classList.add("show");document.body.style.overflow="hidden";
+ document.getElementById("modalClose").focus();
+}
+function closeDetails(){backdrop.classList.remove("show");document.body.style.overflow="";}
+document.querySelectorAll(".details-btn").forEach(btn=>btn.addEventListener("click",()=>openDetails(btn.dataset.task)));
+document.getElementById("modalClose").addEventListener("click",closeDetails);
+backdrop.addEventListener("click",e=>{if(e.target===backdrop)closeDetails()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetails()});
+
+let activeFilter="all";
+const searchInput=document.getElementById("projectSearch");
+function filterProjects(){
+ const query=searchInput.value.trim().toLowerCase();let visible=0;
+ document.querySelectorAll(".project-card").forEach(card=>{
+  const categoryMatch=activeFilter==="all"||card.dataset.category===activeFilter;
+  const textMatch=(card.dataset.search+" "+card.innerText).toLowerCase().includes(query);
+  const show=categoryMatch&&textMatch;card.style.display=show?"flex":"none";if(show)visible++;
+ });
+ document.getElementById("noResults").style.display=visible?"none":"block";
+}
+document.querySelectorAll(".filter").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");activeFilter=button.dataset.filter;filterProjects();
+}));
+searchInput.addEventListener("input",filterProjects);
+const menuBtn=document.getElementById("menuBtn"),navLinks=document.getElementById("navLinks");
+menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));});
+navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuBtn.setAttribute("aria-expanded","false")}));
+document.getElementById("year").textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// Scroll progress, card spotlight, and flowers that bloom where you click the hero.
+const bar=document.body.appendChild(Object.assign(document.createElement("div"),{className:"progress"}));
+addEventListener("scroll",()=>{const h=document.documentElement;bar.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight||1)})`},{passive:true});
+document.querySelectorAll(".project-card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")}));
+const hero=document.querySelector(".hero"),petals=["#E491A6","#92E4BA","#90C67F"];let n=0;
+hero.addEventListener("click",e=>{if(e.target.closest("a,button")||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const r=hero.getBoundingClientRect(),f=document.createElement("i");f.className="bloom";
+ f.style.cssText=`left:${e.clientX-r.left}px;top:${e.clientY-r.top}px;--p:${petals[n++%3]}`;hero.appendChild(f);setTimeout(()=>f.remove(),1600)});
+</script>
+</body>
+</html>
